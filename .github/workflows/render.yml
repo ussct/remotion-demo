@@ -31,3 +31,13 @@ jobs:
           name: demo-mp4
           path: out/demo.mp4
           if-no-files-found: error
+
+      - name: Render City composition
+        run: npx remotion render City out/city.mp4
+
+      - name: Upload city video
+        uses: actions/upload-artifact@v4
+        with:
+          name: city-mp4
+          path: out/city.mp4
+          if-no-files-found: error
