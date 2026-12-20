@@ -1,0 +1,33 @@
+name: Render video
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  render:
+    name: Render Demo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Let Remotion download and use its own bundled browser, as recommended
+      # by the remotion-render skill. Do not pass --browser-executable.
+      - name: Render Demo composition
+        run: npx remotion render Demo out/demo.mp4
+
+      - name: Upload video
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-mp4
+          path: out/demo.mp4
+          if-no-files-found: error
